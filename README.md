@@ -222,3 +222,9 @@ clip of 8 seconds takes about 0.7 seconds on one thread.
 - **VCTK.** The first version of the model used the CSTR VCTK Corpus, version 0.92.
   Yamagishi, J., Veaux, C., and MacDonald, K. (2019). University of Edinburgh.
   https://doi.org/10.7488/ds/2645. Licence: CC BY 4.0.
+
+## Licence
+
+The folder `artifacts/embedder/` holds a modified copy of WavLM. It is licensed under
+CC BY-SA 3.0 (see `artifacts/embedder/NOTICE.md`). The data and the speech model have
+their own licences (see "Data and credits").
