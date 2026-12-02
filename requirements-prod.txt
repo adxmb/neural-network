@@ -1,5 +1,6 @@
 numpy
-librosa
+# librosa
+onnxruntime
 soundfile
 scikit_learn
 fastapi

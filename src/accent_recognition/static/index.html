@@ -6,7 +6,7 @@
         <title>Accent Recognition by adxmb</title>
         <meta
             name="description"
-            content="Classify an English accent from your voice. A neural network written from scratch in NumPy"
+            content="Classify an English accent from your voice. A neural network written from scratch in NumPy. Audio features now come from a pretrained model (WavLM)."
         />
         <style>
             :root {
@@ -285,13 +285,14 @@
             }
             .bar-row {
                 display: grid;
-                grid-template-columns: 92px 1fr 44px;
+                grid-template-columns: 104px 1fr 44px;
                 gap: 12px;
                 align-items: center;
-                margin: 12px 0;
+                margin: 9px 0;
             }
             .bar-row .n {
                 font-weight: 600;
+                white-space: nowrap;
             }
             .bar {
                 height: 10px;
@@ -459,13 +460,16 @@
                 <ul>
                     <li>
                         <i>Accents:</i>
-                        <span id="classes">American, English, Scottish</span>
+                        <span id="classes"
+                            >American, Australian, Canadian, English, Filipino,
+                            Irish, New Zealand, Scottish, South Asian</span
+                        >
                     </li>
                     <li>
-                        <i>Training data:</i> 74 speakers from the VCTK corpus
+                        <i>Training data:</i> 575 speakers from the GLOBE corpus
                     </li>
                     <li>
-                        <i>Accuracy on new speakers:</i> 54%. Random guess: 33%
+                        <i>Accuracy on new speakers:</i> 42%. Random guess: 11%
                     </li>
                     <li>
                         <i>Use:</i> this is a demo. It is not a reliable tool
@@ -488,9 +492,10 @@
         <script>
             "use strict";
             const TARGET_RATE = 16000,
-                MAX_SECONDS = 15,
-                MIN_SECONDS = 0.5,
+                MAX_SECONDS = 8,
+                MIN_SECONDS = 1,
                 WAKE_MS = 4000;
+            const LOW_CONFIDENCE = 0.35;
             const $ = (id) => document.getElementById(id);
             let recorder = null,
                 chunks = [],
@@ -606,8 +611,8 @@
 
             function label(name) {
                 return name
-                    .replace(/_/g, " ")
-                    .replace(/^./, (c) => c.toUpperCase());
+                    .replace(/[_-]+/g, " ")
+                    .replace(/\b\w/g, (c) => c.toUpperCase());
             }
 
             function showResult(data) {
@@ -647,7 +652,7 @@
                             fill.style.width = `${(p * 100).toFixed(1)}%`;
                     }),
                 );
-                $("lowconf").hidden = data.confidence >= 0.5;
+                $("lowconf").hidden = data.confidence >= LOW_CONFIDENCE;
                 $("result").scrollIntoView({
                     behavior: "smooth",
                     block: "nearest",

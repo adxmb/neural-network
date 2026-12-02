@@ -4,127 +4,253 @@
   "balanced": true,
   "classes": [
     "american",
+    "australian",
+    "canadian",
     "english",
-    "scottish"
+    "filipino",
+    "irish",
+    "new-zealand",
+    "scottish",
+    "south-asian"
   ],
   "folds": [
     {
       "fold": 1,
-      "test_speakers": 15,
-      "test_clips": 450,
-      "network": 0.5288888888888889,
-      "logistic_regression": 0.5777777777777777,
-      "majority": 0.4666666666666667,
-      "network_bal": 0.5468253968253968,
-      "logistic_regression_bal": 0.5484126984126984,
-      "majority_bal": 0.3333333333333333
+      "test_speakers": 115,
+      "test_clips": 569,
+      "network": 0.4288224956063269,
+      "logistic_regression": 0.34797891036906853,
+      "majority": 0.12302284710017575,
+      "network_bal": 0.42425624601462675,
+      "logistic_regression_bal": 0.3481142993160703,
+      "majority_bal": 0.1111111111111111
     },
     {
       "fold": 2,
-      "test_speakers": 15,
-      "test_clips": 450,
-      "network": 0.52,
-      "logistic_regression": 0.5511111111111111,
-      "majority": 0.4666666666666667,
-      "network_bal": 0.5678571428571428,
-      "logistic_regression_bal": 0.5531746031746031,
-      "majority_bal": 0.3333333333333333
+      "test_speakers": 115,
+      "test_clips": 568,
+      "network": 0.38028169014084506,
+      "logistic_regression": 0.29577464788732394,
+      "majority": 0.12323943661971831,
+      "network_bal": 0.37936035870576157,
+      "logistic_regression_bal": 0.2966908725082116,
+      "majority_bal": 0.1111111111111111
     },
     {
       "fold": 3,
-      "test_speakers": 15,
-      "test_clips": 450,
-      "network": 0.3844444444444444,
-      "logistic_regression": 0.4177777777777778,
-      "majority": 0.4666666666666667,
-      "network_bal": 0.408994708994709,
-      "logistic_regression_bal": 0.41037037037037033,
-      "majority_bal": 0.3333333333333333
+      "test_speakers": 115,
+      "test_clips": 567,
+      "network": 0.43915343915343913,
+      "logistic_regression": 0.37742504409171074,
+      "majority": 0.12169312169312169,
+      "network_bal": 0.4372153767182485,
+      "logistic_regression_bal": 0.3749006502203385,
+      "majority_bal": 0.1111111111111111
     },
     {
       "fold": 4,
-      "test_speakers": 15,
-      "test_clips": 450,
-      "network": 0.5666666666666667,
-      "logistic_regression": 0.5888888888888889,
-      "majority": 0.4,
-      "network_bal": 0.5740740740740741,
-      "logistic_regression_bal": 0.5846296296296296,
-      "majority_bal": 0.3333333333333333
+      "test_speakers": 115,
+      "test_clips": 570,
+      "network": 0.4473684210526316,
+      "logistic_regression": 0.4017543859649123,
+      "majority": 0.12456140350877193,
+      "network_bal": 0.44739370277334484,
+      "logistic_regression_bal": 0.4041042185761212,
+      "majority_bal": 0.1111111111111111
     },
     {
       "fold": 5,
-      "test_speakers": 14,
-      "test_clips": 420,
-      "network": 0.5761904761904761,
-      "logistic_regression": 0.6238095238095238,
-      "majority": 0.42857142857142855,
-      "network_bal": 0.5824074074074074,
-      "logistic_regression_bal": 0.6268518518518519,
-      "majority_bal": 0.3333333333333333
+      "test_speakers": 115,
+      "test_clips": 569,
+      "network": 0.437609841827768,
+      "logistic_regression": 0.38312829525483305,
+      "majority": 0.12302284710017575,
+      "network_bal": 0.43641199497119915,
+      "logistic_regression_bal": 0.3838542664412537,
+      "majority_bal": 0.1111111111111111
     }
   ],
   "summary": {
     "network": {
-      "mean": 0.5152380952380952,
-      "std": 0.07693518326347398
+      "mean": 0.4266471775562021,
+      "std": 0.026741573210035462
     },
     "logistic_regression": {
-      "mean": 0.5518730158730158,
-      "std": 0.07936971415038249
+      "mean": 0.36121225671356977,
+      "std": 0.04136433720160943
     },
     "majority": {
-      "mean": 0.4457142857142856,
-      "std": 0.030416608424135832
+      "mean": 0.1231079312043927,
+      "std": 0.0010180913486300177
     },
     "network_bal": {
-      "mean": 0.536031746031746,
-      "std": 0.07222480226800361
+      "mean": 0.4249275358366361,
+      "std": 0.026760188497444142
     },
     "logistic_regression_bal": {
-      "mean": 0.5446878306878307,
-      "std": 0.08135317106525619
+      "mean": 0.36153286141239904,
+      "std": 0.04145420571130525
     },
     "majority_bal": {
-      "mean": 0.3333333333333333,
-      "std": 0.0
+      "mean": 0.11111111111111112,
+      "std": 1.5515838457795457e-17
     }
   },
   "pooled_confusion_matrix": [
     [
-      413,
-      84,
-      163
+      83,
+      17,
+      75,
+      31,
+      23,
+      34,
+      17,
+      9,
+      24
     ],
     [
-      229,
-      422,
-      339
+      24,
+      193,
+      24,
+      44,
+      5,
+      14,
+      25,
+      3,
+      8
     ],
     [
-      86,
-      177,
-      307
+      51,
+      11,
+      142,
+      15,
+      49,
+      36,
+      10,
+      7,
+      29
+    ],
+    [
+      14,
+      38,
+      15,
+      130,
+      20,
+      21,
+      21,
+      28,
+      19
+    ],
+    [
+      28,
+      10,
+      43,
+      18,
+      164,
+      25,
+      10,
+      10,
+      25
+    ],
+    [
+      25,
+      7,
+      41,
+      11,
+      44,
+      151,
+      7,
+      30,
+      16
+    ],
+    [
+      22,
+      95,
+      24,
+      19,
+      15,
+      19,
+      71,
+      10,
+      28
+    ],
+    [
+      13,
+      3,
+      19,
+      31,
+      15,
+      18,
+      21,
+      121,
+      21
+    ],
+    [
+      41,
+      3,
+      29,
+      13,
+      18,
+      16,
+      19,
+      7,
+      158
     ]
   ],
   "pooled_per_class": {
     "american": {
-      "precision": 0.5673076923076923,
-      "recall": 0.6257575757575757,
-      "f1": 0.595100864553314,
-      "support": 660
+      "precision": 0.2757475083056478,
+      "recall": 0.26517571884984026,
+      "f1": 0.2703583061889251,
+      "support": 313
+    },
+    "australian": {
+      "precision": 0.5119363395225465,
+      "recall": 0.5676470588235294,
+      "f1": 0.5383542538354255,
+      "support": 340
+    },
+    "canadian": {
+      "precision": 0.3446601941747573,
+      "recall": 0.4057142857142857,
+      "f1": 0.3727034120734908,
+      "support": 350
     },
     "english": {
-      "precision": 0.6178623718887262,
-      "recall": 0.4262626262626263,
-      "f1": 0.5044829647340108,
-      "support": 990
+      "precision": 0.4166666666666667,
+      "recall": 0.42483660130718953,
+      "f1": 0.42071197411003236,
+      "support": 306
+    },
+    "filipino": {
+      "precision": 0.46458923512747874,
+      "recall": 0.4924924924924925,
+      "f1": 0.478134110787172,
+      "support": 333
+    },
+    "irish": {
+      "precision": 0.45209580838323354,
+      "recall": 0.45481927710843373,
+      "f1": 0.4534534534534535,
+      "support": 332
+    },
+    "new-zealand": {
+      "precision": 0.35323383084577115,
+      "recall": 0.23432343234323433,
+      "f1": 0.28174603174603174,
+      "support": 303
     },
     "scottish": {
-      "precision": 0.3794808405438813,
-      "recall": 0.5385964912280702,
-      "f1": 0.4452501812907904,
-      "support": 570
+      "precision": 0.5377777777777778,
+      "recall": 0.4618320610687023,
+      "f1": 0.49691991786447637,
+      "support": 262
+    },
+    "south-asian": {
+      "precision": 0.4817073170731707,
+      "recall": 0.5197368421052632,
+      "f1": 0.5,
+      "support": 304
     }
   }
 }

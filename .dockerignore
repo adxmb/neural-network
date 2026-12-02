@@ -1,8 +1,9 @@
 .git
 .github
 data/
-dataset/
-dataset_all/
+dataset*
+experiments
+.cache
 tests/
 docs/
 scripts/

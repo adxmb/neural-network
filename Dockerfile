@@ -13,6 +13,7 @@ COPY src/ src/
 RUN pip install --no-cache-dir --no-deps .
 
 COPY artifacts/model.npz artifacts/model.npz
+COPY artifacts/embedder/ artifacts/embedder/
 
 RUN useradd --create-home appuser
 USER appuser

@@ -1,0 +1,6 @@
+{
+  "model": "microsoft/wavlm-base-plus",
+  "layer": 8,
+  "do_normalize": false,
+  "sample_rate": 16000
+}
