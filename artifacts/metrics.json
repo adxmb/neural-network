@@ -3,38 +3,45 @@
   "note": "Early-stopping speakers were used to pick the weights, so the early-stopping numbers are optimistic. Use the cross-validation summary as the honest estimate of accuracy on new speakers.",
   "classes": [
     "american",
+    "australian",
+    "canadian",
     "english",
-    "scottish"
+    "filipino",
+    "irish",
+    "new-zealand",
+    "scottish",
+    "south-asian"
   ],
-  "n_train_clips": 1770,
-  "n_val_clips": 450,
-  "n_train_speakers": 59,
-  "n_val_speakers": 15,
-  "early_stopping_balanced_accuracy": 0.4916666666666667,
+  "features": "microsoft/wavlm-base-plus layer 8 (onnx int8)",
+  "n_train_clips": 2250,
+  "n_val_clips": 593,
+  "n_train_speakers": 460,
+  "n_val_speakers": 115,
+  "early_stopping_balanced_accuracy": 0.41569578634686605,
   "cross_validation_summary": {
     "network": {
-      "mean": 0.5152380952380952,
-      "std": 0.07693518326347398
+      "mean": 0.4266471775562021,
+      "std": 0.026741573210035462
     },
     "logistic_regression": {
-      "mean": 0.5518730158730158,
-      "std": 0.07936971415038249
+      "mean": 0.36121225671356977,
+      "std": 0.04136433720160943
     },
     "majority": {
-      "mean": 0.4457142857142856,
-      "std": 0.030416608424135832
+      "mean": 0.1231079312043927,
+      "std": 0.0010180913486300177
     },
     "network_bal": {
-      "mean": 0.536031746031746,
-      "std": 0.07222480226800361
+      "mean": 0.4249275358366361,
+      "std": 0.026760188497444142
     },
     "logistic_regression_bal": {
-      "mean": 0.5446878306878307,
-      "std": 0.08135317106525619
+      "mean": 0.36153286141239904,
+      "std": 0.04145420571130525
     },
     "majority_bal": {
-      "mean": 0.3333333333333333,
-      "std": 0.0
+      "mean": 0.11111111111111112,
+      "std": 1.5515838457795457e-17
     }
   },
   "hyperparameters": {

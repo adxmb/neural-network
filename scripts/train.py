@@ -3,6 +3,7 @@ python train.py --data ./dataset --out model.npz
 """
 import argparse
 import json
+import numpy as np
 from pathlib import Path
 
 from accent_recognition.data import build_dataset, limit_clips_per_group, split_by_group
@@ -10,9 +11,16 @@ from accent_recognition.evaluate import (accuracy, balanced_accuracy, confusion_
                                          logistic_regression_baseline, majority_baseline,
                                          per_class_report)
 from accent_recognition.cv import cross_validate
+from accent_recognition.embeddings import load_embeddings
 from accent_recognition.model import NeuralNetwork, Standardiser
 
 from sklearn.model_selection import GroupShuffleSplit
+
+def describe_features(args):
+    """Say where the input values came from, for metrics.json"""
+    if not args.features_file:
+        return "80 MFCC statistics"
+    return str(np.load(args.features_file, allow_pickle=False)["model"])
 
 def final_model(args, X, y, groups, classes):
     """Train on every speaker except a small early-stopping group, then save"""
@@ -34,6 +42,7 @@ def final_model(args, X, y, groups, classes):
                 "early-stopping numbers are optimistic. Use the cross-validation "
                 "summary as the honest estimate of accuracy on new speakers.",
         "classes": classes,
+        "features": describe_features(args),
         "n_train_clips": int(len(train)), "n_val_clips": int(len(val)),
         "n_train_speakers": int(len(set(groups[train]))),
         "n_val_speakers": int(len(set(groups[val]))),
@@ -73,9 +82,23 @@ def main():
                    help="train the shipped model on all speakers (20%% of speakers are used "
                         "only for early stopping) and save it. Use after cross-validation")
     p.add_argument("--cv-metrics", default="artifacts/cv_metrics.json")
+    p.add_argument("--features-file", default=None, metavar="FILE",
+                   help="use embeddings from scripts/make_embeddings.py instead of MFCC features "
+                        "(only with --cv)")
+    p.add_argument("--layer", type=int, default=6,
+                   help="with --features-file: the layer of the speech model to use")
+    p.add_argument("--accents", nargs="+", default=None,
+                   help="with --features-file: use only these accents")
     args = p.parse_args()
 
-    X, y, groups, classes, _ = build_dataset(args.data)
+    if args.features_file:
+        # The other modes save a model for the web app. The app reads MFCC features, so they must not run here
+        if not (args.cv or args.final):
+            raise SystemExit("--features-file works only with --cv or --final")
+        
+        X, y, groups, classes = load_embeddings(args.features_file, args.layer, args.accents)
+    else:
+        X, y, groups, classes, _ = build_dataset(args.data)
     if args.max_clips_per_speaker:
         keep = limit_clips_per_group(groups, args.max_clips_per_speaker, seed=args.seed)
         X, y, groups = X[keep], y[keep], groups[keep]
